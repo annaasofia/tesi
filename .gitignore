@@ -9,5 +9,6 @@ simulation/twocryst_TCCP/*.npz
 simulation/twocryst_TCCPA/*.npz
 simulation/twocryst_TCCP/plots_bdsim/*.npy
 simulation/twocryst_TCCP/plots_xcoll/*.npy
+simulation/twocryst_TCCP/eff_vs_radius/*.npz
 simulation/twocryst_TCCPA/plots_bdsim/*.npy
 simulation/twocryst_TCCPA/plots_xcoll/*.npy

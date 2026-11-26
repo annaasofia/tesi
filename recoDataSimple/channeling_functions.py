@@ -467,16 +467,16 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
         # plt.savefig(f"{PLOT_DIR}/defl_fit_zoom.pdf", bbox_inches='tight')
         # plt.savefig(f"{PLOT_DIR}/defl_fit_zoom.png", bbox_inches='tight')
 
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10,5))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(20,5))
 
         ax2.set_xlim(5900, 6150)
-        ax2.axvspan(fit_mean-3*fit_sigma, fit_mean+3*fit_sigma, color="#5ec962", alpha=0.15, lw=1.5, ls="--")
+        ax2.axvspan(fit_mean-3*fit_sigma, fit_mean+3*fit_sigma, color="#e8416a", alpha=0.15, lw=1.5, ls="--")
         pu.plot_histo1d(
             h_cut_value, ax=ax2,
             fit_func=gaus_fit,
             fit_range=(fit_min, fit_max) if N_tot > 0 else None,
             xlabel=r"$\Delta\theta_x$ [$\mu$rad]",
-            ylabel="Events", style="fill", color="#5ec962", alpha=1.0,
+            ylabel="Events", style="fill", color="#e8416a", alpha=1.0,
             title="Angular Deflection (zoom)",
             info_text=[
                 f"$\\epsilon_{{ch}}$ = {eff_ch:.1f} $\\pm$ {eff_err:.1f} %",
@@ -487,17 +487,17 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
 
         if N_tot > 0:
             fx_3s, fy_3s = pu.tf1_to_curve(gaus_fit, fit_mean - 3 * fit_sigma, fit_mean + 3 * fit_sigma)
-            ax2.plot(fx_3s, fy_3s, color='red', lw=1.8, ls='--')
+            ax2.plot(fx_3s, fy_3s, color='#a01040', lw=1.8, ls='--')
 
         h_cut_value.Rebin(10)
         pu.plot_histo1d(
             h_cut_value, ax=ax1,
             xlabel=r"$\Delta\theta_x$ [$\mu$rad]",
-            ylabel="Events", logy=True, style="fill", color="#5ec962", alpha=1.0,
+            ylabel="Events", logy=True, style="fill", color="#e8416a", alpha=1.0,
             title="Angular Deflection", save=None
         )
 
-        ax1.axvspan(5900, 6150, color="red", alpha=0.15, lw=1.5, ls="--")
+        # ax1.axvspan(5900, 6150, color="red", alpha=0.15, lw=1.5, ls="--")
 
         fig.tight_layout()
         fig.savefig(f"{PLOT_DIR}/theta_x_final.pdf", bbox_inches="tight", dpi=300)

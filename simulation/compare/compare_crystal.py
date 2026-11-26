@@ -36,8 +36,8 @@ if CRYSTAL == 'long':
     eff1 = (0.224, 0.001)
     eff2 = (0.276, 0.001)
     EFF3 = (0.195, 0.003)
-    color1 = "#982916"
-    color2 = "#68238B"
+    color1 = '#FF0000' #"#982916"
+    color2 = 'blue'#"#68238B"
 elif CRYSTAL == 'short':
     file1 = '../bdsim_shortcrystal/plots/dtheta_x_final_smeared_bdsim.npy'
     file2 = '../xcoll_shortcrystal/plots/dtheta_x_final_smeared_xcoll.npy' 
@@ -55,7 +55,7 @@ def comparison_plot(dtheta_1, dtheta_2, xrange, xrange_zoom, label1='Long 1', la
     scale = 1e6 if angle_unit == 'urad' else 1.0
     unit_str = r'\mu rad' if angle_unit == 'urad' else 'rad'
 
-    fig, graph = plt.subplots(1, 2, figsize=(12, 5))
+    fig, graph = plt.subplots(1, 2, figsize=(16, 5))
 
     graph[0].hist(dtheta_1 * scale, bins=200, range=xrange, 
                   color=color1, alpha=1, label=label1, density=True, rasterized=True)

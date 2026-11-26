@@ -245,7 +245,7 @@ def plot_histo1d(h, fit_func=None, fit_range=None, ax=None,
     if fit_func is not None:
         fr = fit_range if fit_range is not None else (None, None)
         fx, fy = tf1_to_curve(fit_func, *fr)
-        ax.plot(fx, fy, color='red', lw=1.8, label=None if info_text else fit_label)
+        ax.plot(fx, fy, color='#a01040', lw=1.8, label=None if info_text else fit_label)
 
     if logy:
         ax.set_yscale('log')
