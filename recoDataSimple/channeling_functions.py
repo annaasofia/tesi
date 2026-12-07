@@ -423,8 +423,36 @@ def channeling_efficiency(df, parameters, best_theta_0, n_sigma_low=3.0, tag="no
         eff_err = math.sqrt(eff_ch/100.0 * (1.0 - eff_ch/100.0) / N_tot) * 100.0
 
     if tag == "nominal":
-        d_theta = df.AsNumpy(["Deltatheta_x"])["Deltatheta_x"]
-        np.save(f"{PLOT_DIR}/dtheta_data.npy", d_theta)
+        df_save = (df
+            .Define("thetaIn_y_save",  "Tracks.thetaIn_y  * 1e6")
+            .Define("thetaOut_x_save", "Tracks.thetaOut_x * 1e6")
+            .Define("thetaOut_y_save", "Tracks.thetaOut_y * 1e6")
+            .Define("x_in_save",  "Tracks.d0_x")
+            .Define("y_in_save",  "Tracks.d0_y")
+            .Define("x_out_save", "Tracks.d0Out_x")
+            .Define("y_out_save", "Tracks.d0Out_y")
+            .Define("run_save",    "Event.run")
+            .Define("evtnum_save", "Event.evtnum"))
+
+        cols = ["Deltatheta_x", "thetaIn_x",
+                "thetaIn_y_save", "thetaOut_x_save", "thetaOut_y_save",
+                "x_in_save", "y_in_save", "x_out_save", "y_out_save",
+                "run_save", "evtnum_save"]
+        arr = df_save.AsNumpy(cols)
+        assert len(arr["Deltatheta_x"]) == N_tot
+
+        # file vecchio, invariato (stesso formato di prima)
+        np.save(f"{PLOT_DIR}/dtheta_data.npy", arr["Deltatheta_x"])
+
+        # file nuovo con i raw data della final selection
+        np.savez_compressed(
+            f"{PLOT_DIR}/final_selection_raw.npz",
+            run=arr["run_save"], evtnum=arr["evtnum_save"],
+            theta_in_x=arr["thetaIn_x"],    theta_in_y=arr["thetaIn_y_save"],
+            theta_out_x=arr["thetaOut_x_save"], theta_out_y=arr["thetaOut_y_save"],
+            delta_theta_x=arr["Deltatheta_x"],
+            x_in=arr["x_in_save"],   y_in=arr["y_in_save"],
+            x_out=arr["x_out_save"], y_out=arr["y_out_save"])
 
         # x_split_1 = 200
         # x_split_2 = 5945.4
