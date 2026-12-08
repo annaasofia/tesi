@@ -1199,6 +1199,46 @@ outgoing $\sigma_{theta} = 7.2~urad$
 
 ## WEEK 22
 
+### Old data
+
+```
+(myroot) [amoro@pcbe16774 ROOT]$ root run720214.ROOT
+root [0] 
+Attaching file run720214.ROOT as _file0...
+(TFile *) 0x55b2a9c3e160
+root [1] .ls
+TFile**		run720214.ROOT	
+ TFile*		run720214.ROOT	
+  KEY: TTree	t;1	
+root [2] t->Print()
+******************************************************************************
+*Tree    :t         :                                                        *
+*Entries :    78292 : Total =        15090723 bytes  File  Size =    3123233 *
+*        :          : Tree compression factor =   4.84                       *
+******************************************************************************
+*Br    0 :xpos      : xpos[8]/D                                              *
+*Entries :    78292 : Total  Size=    5022091 bytes  File Size  =    2456576 *
+*Baskets :      126 : Basket Size=      32000 bytes  Compression=   2.04     *
+*............................................................................*
+*Br    1 :nstrip    : nstrip[8]/L                                            *
+*Entries :    78292 : Total  Size=    5022351 bytes  File Size  =     419105 *
+*Baskets :      126 : Basket Size=      32000 bytes  Compression=  11.98     *
+*............................................................................*
+*Br    2 :xinfo     : xinfo[5]/D                                             *
+*Entries :    78292 : Total  Size=    3143213 bytes  File Size  =      44346 *
+*Baskets :      126 : Basket Size=      32000 bytes  Compression=  70.82     *
+*............................................................................*
+*Br    3 :info_plus : info_plus[2]/L                                         *
+*Entries :    78292 : Total  Size=    1264725 bytes  File Size  =      25235 *
+*Baskets :      126 : Basket Size=      32000 bytes  Compression=  50.00     *
+*............................................................................*
+*Br    4 :ievent    : ievent/L                                               *
+*Entries :    78292 : Total  Size=     637993 bytes  File Size  =     172789 *
+*Baskets :      126 : Basket Size=      32000 bytes  Compression=   3.68     *
+*............................................................................*
+root [3] 
+```
+
 
 ([UP](#traineeship-al-cern))
 

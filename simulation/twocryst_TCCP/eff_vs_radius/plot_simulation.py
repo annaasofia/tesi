@@ -37,8 +37,8 @@ if ROUTINE == 'bdsim':
     light_color = "#DA7762"
 elif ROUTINE == 'xcoll':
     # filename = '../xcoll_longcrystal/runs/cry2_20261021_16.npz'
-    filename = f'70mm_xcoll_{ANGLE}mrad.npz'
-    csv_file = "values_xcoll.csv"
+    filename = f'70mm_xcoll_beam_{ANGLE}mrad.npz'
+    csv_file = "70mm_xcoll_beam.csv"
     output_folder = 'plots'
     dark_color = "#68238B"
     light_color = "#A76ED1"
