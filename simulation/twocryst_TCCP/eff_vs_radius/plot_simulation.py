@@ -27,8 +27,6 @@ viridis_purple = "#440154"
 ROUTINE = sys.argv[1] if len(sys.argv) > 1 else 'bdsim'
 ANGLE = sys.argv[2] if len(sys.argv) > 2 else 7
 
-min_range, max_range = float(ANGLE)*1e3 - 50, float(ANGLE)*1e3 + 50
-
 if ROUTINE == 'bdsim':
     filename = '../runs/cry2_merged6_slim.npz'
     csv_file = "./values_bdsim.csv"
@@ -37,8 +35,8 @@ if ROUTINE == 'bdsim':
     light_color = "#DA7762"
 elif ROUTINE == 'xcoll':
     # filename = '../xcoll_longcrystal/runs/cry2_20261021_16.npz'
-    filename = f'70mm_xcoll_beam_{ANGLE}mrad.npz'
-    csv_file = "70mm_xcoll_beam.csv"
+    filename = f'70mm_xcoll_h8_{ANGLE}mrad.npz'
+    csv_file = "70mm_xcoll_h8.csv"
     output_folder = 'plots'
     dark_color = "#68238B"
     light_color = "#A76ED1"
@@ -75,6 +73,7 @@ p0c = float(data['p0c'])
 mass0 = float(data['mass0'])
 label = str(data['label'])
 bending_angle = float(data['angle']); print(f"bending_angle = {bending_angle*1e3:.2f} mrad")
+min_range, max_range = bending_angle*1e6 - 50, bending_angle*1e6 + 50   # urad, window around the channelling peak
 
 theta_L = (1-180/5.7*bending_angle/(crystal_length*100))*np.sqrt(32/(180*10**9))
 print(f"theta_L = {theta_L*1e6:.2f} urad")  # rad Lindhard critical angle for Si(110) at 180 GeV
@@ -159,7 +158,8 @@ sigma_track = 9e-6       # rad
 p_GeV       = p0c / 1e9
 sigma_position = 1e-4  # m, smearing posizione (x,y) dei piani di tracking
 
-SIGMA_THETA_IN, SIGMA_THETA_OUT = 4.5, 7.2
+# SIGMA_THETA_IN, SIGMA_THETA_OUT = 4.5, 7.2
+SIGMA_THETA_IN, SIGMA_THETA_OUT = 9.0, 9.0
 
 sigma_track_in = float(SIGMA_THETA_IN) * 1e-6
 sigma_track_out = float(SIGMA_THETA_OUT) * 1e-6
@@ -1042,7 +1042,7 @@ print(f"[smeared]     eff(3σ) = ({eff3_s*100:.2f} ± {err3_s*100:.2f}) %")
 
 # angular_scan_plot(final_data['theta_x_in'], final_data['theta_x_out'], theta_L, label='', popt=popt, fit_bin_width=fit_bin_width)
 # angular_scan_plot(survived_data['theta_x_in'], survived_data['theta_x_out'], theta_L, label='(survived particles)', popt=popt, fit_bin_width=fit_bin_width)
-angular_scan_plot(geom_data_s['theta_x_in'], geom_data_s['theta_x_out'], theta_L, label='entered', popt=popt, fit_bin_width=fit_bin_width_s)
+angular_scan_plot(geom_data_s['theta_x_in'], geom_data_s['theta_x_out'], theta_L, label='entered', popt=popt_s, fit_bin_width=fit_bin_width_s)
 angular_scan_plot(final_data_s['theta_x_in'], final_data_s['theta_x_out'], theta_L, label='smeared', popt=popt_s, fit_bin_width=fit_bin_width_s)
 
 # smear_comparison_plot(geom_data['dtheta_x'], geom_data_s['dtheta_x'], popt=popt, popt_smeared=popt_s, fit_bin_width=fit_bin_width, fit_bin_width_smeared=fit_bin_width_s, label='geometric')
@@ -1077,7 +1077,7 @@ with open(csv_file, "a", newline="") as f:
     w = csv.writer(f)
     if nuovo:
         w.writerow(["efficiency 3σ not smeared", "efficiency_err_3", "efficiency 3σ smeared", "efficiency_err_3", "bending_angle [mrad]", "radius [m]"])
-    w.writerow([round(eff3_ns*100, 1), round(err3_ns*100, 1), round(eff3_s*100, 1), round(err3_s*100, 1), bending_angle*1e3, crystal_length/bending_angle])
+    w.writerow([round(eff3_ns*100, 2), round(err3_ns*100, 3), round(eff3_s*100, 2), round(err3_s*100, 3), bending_angle*1e3, crystal_length/bending_angle])
 
 print('='*50)
 print(f"Plot saved in {output_folder}")
