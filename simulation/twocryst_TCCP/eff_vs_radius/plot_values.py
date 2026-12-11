@@ -21,7 +21,7 @@ subfig_top, subfig_bot = fig.subfigures(2, 1, hspace=0.05)
 ax1, ax2 = subfig_top.subplots(1, 2, sharey=True)
 ax3, ax4 = subfig_bot.subplots(1, 2, sharey=True)
 subfig_top.suptitle("TCCP (70 mm) - XCOLL", fontsize=18)
-subfig_bot.suptitle("TCCP (74 mm) - XCOLL", fontsize=18)
+subfig_bot.suptitle("74 mm - XCOLL", fontsize=18)
 
 ax1.errorbar(bend_angle_70[o_angle1], eff_70_ns[o_angle1], yerr=eff_err_70_ns[o_angle1], fmt="o--", color="royalblue", label="pencil beam")
 ax1.errorbar(beam_bend_angle_70[o_angle2], beam_eff_70_ns[o_angle2], yerr=beam_eff_err_70_ns[o_angle2], fmt="o--", color="darkgreen", label="old H8 beam")
